@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হিসাববিজ্ঞান বিভাগ | সরকারি তিতুমীর কলেজ • ঢাকা সেন্ট্রাল ইউনিভার্সিটি</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#102a43',
+                            900: '#0a192f',
+                        },
+                        emerald: {
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        html.dark body {
+            background-color: #0b1320;
+            color: #e2e8f0;
+        }
+        /* Notice Ticker Animation */
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 28s linear infinite;
+        }
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
+        /* Smooth Fade In */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col dark:bg-[#0b1320] dark:text-slate-100">
+
+    <!-- Navbar -->
+    <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-md border-b border-emerald-600/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-emerald-600 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-building-columns text-lg md:text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base md:text-lg font-bold leading-tight tracking-wide">হিসাববিজ্ঞান বিভাগ</h1>
+                        <p class="text-xs text-emerald-300 font-inter">Govt. Titumir College • Dhaka Central University</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-emerald-600 text-white">
+                        <i class="fa-solid fa-house mr-1.5"></i>হোম
+                    </button>
+                    <button onclick="switchTab('years')" data-tab="years" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-200 hover:bg-white/10">
+                        <i class="fa-solid fa-layer-group mr-1.5"></i>সকল বর্ষ
+                    </button>
+                    <button onclick="switchTab('faculty')" data-tab="faculty" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-200 hover:bg-white/10">
+                        <i class="fa-solid fa-chalkboard-user mr-1.5"></i>শিক্ষকবৃন্দ
+                    </button>
+                    <button onclick="switchTab('batch2324')" data-tab="batch2324" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600 hover:text-white">
+                        <i class="fa-solid fa-lock mr-1.5" id="nav-lock-icon"></i>ব্যাচ ২০২৩–২৪
+                    </button>
+                    <button onclick="switchTab('admin')" data-tab="admin" id="nav-admin-btn" class="hidden nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-amber-300 border border-amber-500/40 hover:bg-amber-500 hover:text-navy-900">
+                        <i class="fa-solid fa-shield-halved mr-1.5"></i>CR Admin
+                    </button>
+                    <!-- Auth Area Desktop -->
+                    <div id="desktop-auth-area" class="pl-2 ml-2 border-l border-slate-700 flex items-center space-x-2">
+                        <button onclick="openAuthModal('signin')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-navy-900 hover:bg-emerald-50 transition shadow-sm">
+                            <i class="fa-solid fa-right-to-bracket mr-1.5 text-emerald-600"></i>Sign In / Sign Up
+                        </button>
+                    </div>
+                    <!-- Theme Toggle Desktop -->
+                    <button onclick="toggleTheme()" id="theme-toggle-btn" title="Dark / Light Mode" class="ml-1 p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 transition">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Controls -->
+                <div class="md:hidden flex items-center space-x-1.5">
+                    <button onclick="toggleTheme()" title="Dark / Light Mode" class="p-2 rounded-lg text-amber-300 hover:bg-white/10 focus:outline-none">
+                        <i class="fa-solid fa-moon text-lg" id="mobile-theme-icon"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-200 hover:bg-white/10 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-t border-slate-700 px-4 pt-2 pb-4 space-y-2">
+            <button onclick="switchTab('home'); toggleMobileMenu()" data-tab="home" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium bg-emerald-600 text-white">
+                <i class="fa-solid fa-house mr-2 w-5"></i>হোম
+            </button>
+            <button onclick="switchTab('years'); toggleMobileMenu()" data-tab="years" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">
+                <i class="fa-solid fa-layer-group mr-2 w-5"></i>সকল বর্ষ
+            </button>
+            <button onclick="switchTab('faculty'); toggleMobileMenu()" data-tab="faculty" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">
+                <i class="fa-solid fa-chalkboard-user mr-2 w-5"></i>শিক্ষকবৃন্দ
+            </button>
+            <button onclick="switchTab('batch2324'); toggleMobileMenu()" data-tab="batch2324" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600 hover:text-white">
+                <i class="fa-solid fa-lock mr-2 w-5" id="mobile-nav-lock-icon"></i>ব্যাচ ২০২৩–২৪ কর্নার
+            </button>
+            <button onclick="switchTab('admin'); toggleMobileMenu()" data-tab="admin" id="mobile-nav-admin-btn" class="hidden mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-amber-300 border border-amber-500/40 hover:bg-amber-500 hover:text-navy-900">
+                <i class="fa-solid fa-shield-halved mr-2 w-5"></i>CR Admin Panel
+            </button>
+            <!-- Auth Area Mobile -->
+            <div id="mobile-auth-area" class="pt-2 mt-2 border-t border-slate-700">
+                <button onclick="openAuthModal('signin'); toggleMobileMenu()" class="w-full py-2.5 rounded-lg text-sm font-semibold bg-white text-navy-900 hover:bg-emerald-50 transition">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5 text-emerald-600"></i>Sign In / Sign Up
+                </button>
+            </div>
+            <button onclick="toggleTheme(); toggleMobileMenu()" class="w-full flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 text-slate-200">
+                <span><i class="fa-solid fa-circle-half-stroke mr-2 text-amber-300"></i>থিম পরিবর্তন (Dark / Light)</span>
+                <span id="mobile-theme-label" class="text-xs text-emerald-300 font-inter">Light</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow">
+
+        <!-- 1. HOME TAB -->
+        <section id="tab-home" class="tab-content fade-in">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-emerald-900 text-white relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 relative z-10">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-4">
+                            <i class="fa-solid fa-graduation-cap mr-1.5"></i>Academic Portal • Demo Version
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-4">
+                            হিসাববিজ্ঞান বিভাগ<br>
+                            <span class="text-emerald-400">সরকারি তিতুমীর কলেজ</span>
+                        </h2>
+                        <p class="text-sm md:text-base font-semibold text-emerald-300 tracking-wide mb-4 font-inter">
+                            Dhaka Central University (DCU)
+                        </p>
+                        <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed">
+                            Department of Accounting — Government Titumir College, Dhaka (Dhaka Central University)। সকল বর্ষের নোটিশ, রুটিন, শিক্ষক পরিচিতি এবং সেশন ২০২৩–২৪-এর স্টুডেন্ট কর্নার।
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="switchTab('years')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-lg transition flex items-center">
+                                <i class="fa-solid fa-calendar-days mr-2"></i>রুটিন ও নোটিশ দেখুন
+                            </button>
+                            <button onclick="switchTab('batch2324')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 backdrop-blur-sm transition flex items-center">
+                                <i class="fa-solid fa-bolt mr-2 text-amber-400"></i>ব্যাচ ২০২৩–২৪ কর্নার
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Urgent Notice Ticker -->
+            <div class="bg-amber-50 dark:bg-amber-950/40 border-y border-amber-200 dark:border-amber-700/40 overflow-hidden flex items-center">
+                <div class="bg-amber-600 text-white px-4 py-2.5 font-bold text-xs sm:text-sm whitespace-nowrap z-10 flex items-center shadow-sm">
+                    <i class="fa-solid fa-bullhorn mr-2"></i>জরুরি নোটিশ
+                </div>
+                <div class="overflow-hidden w-full py-2">
+                    <div class="animate-ticker text-amber-900 dark:text-amber-200 font-medium text-sm">
+                        • অনার্স ২য় বর্ষ (সেশন ২০২৩–২৪) ফাইনাল পরীক্ষার সম্ভাব্য রুটিন প্রকাশ করা হয়েছে। &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+                        • সকল বর্ষের ইনকোর্স পরীক্ষার ফি আগামী ২৫ তারিখের মধ্যে বিভাগে জমা দেওয়ার নির্দেশনা। &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+                        • ব্যাচ ২০২৩–২৪ কর্নারে "Sure 6 & Backup Chapters" সাজেশন PDF আপলোড করা হয়েছে।
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats & Latest Notices -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-navy-900/10 dark:bg-emerald-500/15 text-navy-900 dark:text-emerald-300 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-users text-xl"></i>
+                        </div>
+                        <p class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white font-inter" id="stat-faculty-count">৮ জন</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">সম্মানিত শিক্ষকবৃন্দ (Faculty)</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-600/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-layer-group text-xl"></i>
+                        </div>
+                        <p class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white font-inter">৫টি</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">সকল বর্ষ (১ম–৪র্থ ও মাস্টার্স)</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-bell text-xl"></i>
+                        </div>
+                        <p class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white font-inter" id="stat-notice-count">১২+</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">সক্রিয় নোটিশ ও আপডেট</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-sky-600/10 text-sky-700 dark:text-sky-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-file-pdf text-xl"></i>
+                        </div>
+                        <p class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white font-inter">৩০+</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">সাজেশন ও স্টাডি PDF</p>
+                    </div>
+                </div>
+
+                <!-- Latest Notices Preview -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-navy-900 dark:text-white flex items-center">
+                            <i class="fa-regular fa-newspaper text-emerald-600 mr-2"></i>সাম্প্রতিক নোটিশ ও আপডেট
+                        </h3>
+                        <button onclick="switchTab('years')" class="text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline">সব দেখুন →</button>
+                    </div>
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800" id="home-notices-list">
+                        <div class="p-5 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start space-x-3">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-semibold shrink-0 mt-0.5">BBA 2nd Year</span>
+                                <div>
+                                    <h4 class="font-semibold text-navy-900 dark:text-slate-100">Intermediate Accounting ক্লাস টেস্ট ও ইনকোর্স সিলেবাস প্রকাশ</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1"><i class="fa-regular fa-clock mr-1"></i>প্রকাশিত: ১৮ ডিসেম্বর ২০২৬</p>
+                                </div>
+                            </div>
+                            <button onclick="showToast('PDF প্রিভিউ (ডেমো): ইনকোর্স সিলেবাস ডাউনলোড হচ্ছে...')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-navy-900 hover:text-white hover:border-navy-900 transition shrink-0">
+                                <i class="fa-solid fa-download mr-1"></i>PDF দেখুন
+                            </button>
+                        </div>
+                        <div class="p-5 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start space-x-3">
+                                <span class="px-2.5 py-1 rounded-md bg-navy-900/10 text-navy-900 dark:bg-slate-700 dark:text-slate-200 text-xs font-semibold shrink-0 mt-0.5">সকল বর্ষ</span>
+                                <div>
+                                    <h4 class="font-semibold text-navy-900 dark:text-slate-100">শীতকালীন ছুটি ও আগামী সেমিস্টারের ক্লাস শুরুর বিজ্ঞপ্তি</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1"><i class="fa-regular fa-clock mr-1"></i>প্রকাশিত: ১৫ ডিসেম্বর ২০২৬</p>
+                                </div>
+                            </div>
+                            <button onclick="showToast('PDF প্রিভিউ (ডেমো): ছুটির বিজ্ঞপ্তি ডাউনলোড হচ্ছে...')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-navy-900 hover:text-white hover:border-navy-900 transition shrink-0">
+                                <i class="fa-solid fa-download mr-1"></i>PDF দেখুন
+                            </button>
+                        </div>
+                        <div class="p-5 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start space-x-3">
+                                <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 text-xs font-semibold shrink-0 mt-0.5">BBA 4th Year</span>
+                                <div>
+                                    <h4 class="font-semibold text-navy-900 dark:text-slate-100">মৌখিক পরীক্ষা (Viva-Voce) ও টার্ম পেপার জমার সময়সূচি</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1"><i class="fa-regular fa-clock mr-1"></i>প্রকাশিত: ১২ ডিসেম্বর ২০২৬</p>
+                                </div>
+                            </div>
+                            <button onclick="showToast('PDF প্রিভিউ (ডেমো): ভাইভা রুটিন ডাউনলোড হচ্ছে...')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-navy-900 hover:text-white hover:border-navy-900 transition shrink-0">
+                                <i class="fa-solid fa-download mr-1"></i>PDF দেখুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ALL YEARS HUB TAB -->
+        <section id="tab-years" class="tab-content hidden fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-navy-900">সকল বর্ষের তথ্য (All Years Hub)</h2>
+                    <p class="text-slate-600 mt-1">তোমার বর্ষ নির্বাচন করে নোটিশ, ক্লাস রুটিন এবং সিলেবাস PDF ডাউনলোড করো।</p>
+                </div>
+
+                <!-- Year Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <button onclick="selectYear('1st')" data-year="1st" class="year-btn px-4 py-2 rounded-xl text-sm font-semibold border transition bg-white text-slate-700 border-slate-300 hover:border-emerald-600">BBA 1st Year</button>
+                    <button onclick="selectYear('2nd')" data-year="2nd" class="year-btn px-4 py-2 rounded-xl text-sm font-semibold border transition bg-navy-900 text-white border-navy-900 shadow-sm">BBA 2nd Year</button>
+                    <button onclick="selectYear('3rd')" data-year="3rd" class="year-btn px-4 py-2 rounded-xl text-sm font-semibold border transition bg-white text-slate-700 border-slate-300 hover:border-emerald-600">BBA 3rd Year</button>
+                    <button onclick="selectYear('4th')" data-year="4th" class="year-btn px-4 py-2 rounded-xl text-sm font-semibold border transition bg-white text-slate-700 border-slate-300 hover:border-emerald-600">BBA 4th Year</button>
+                    <button onclick="selectYear('masters')" data-year="masters" class="year-btn px-4 py-2 rounded-xl text-sm font-semibold border transition bg-white text-slate-700 border-slate-300 hover:border-emerald-600">Masters (MBA)</button>
+                </div>
+
+                <!-- Dynamic Year Content Area -->
+                <div id="year-content-area" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FACULTY, ADMINISTRATION & STAFF DIRECTORY TAB -->
+        <section id="tab-faculty" class="tab-content hidden fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-navy-900">প্রশাসন, শিক্ষকবৃন্দ ও বিভাগীয় কর্মচারী</h2>
+                        <p class="text-slate-600 mt-1">সরকারি তিতুমীর কলেজের প্রশাসন এবং হিসাববিজ্ঞান বিভাগের সম্মানিত শিক্ষক ও কর্মচারীবৃন্দের পরিচিতি।</p>
+                    </div>
+                    <span class="text-xs px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-medium self-start sm:self-auto">
+                        <i class="fa-solid fa-circle-check mr-1"></i>আপডেটেড তালিকা
+                    </span>
+                </div>
+
+                <!-- College Administration: Principal & Vice Principal -->
+                <div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-4 flex items-center">
+                        <i class="fa-solid fa-landmark text-emerald-600 mr-2"></i>কলেজ প্রশাসন (Principal & Vice Principal)
+                    </h3>
+                    <div id="admin-leaders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Department Faculty (Seniority Ordered) -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="text-xl font-bold text-navy-900 flex items-center">
+                            <i class="fa-solid fa-chalkboard-user text-navy-900 mr-2"></i>হিসাববিজ্ঞান বিভাগের শিক্ষকবৃন্দ
+                        </h3>
+                    </div>
+                    <div id="faculty-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Department Staff -->
+                <div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-4 flex items-center">
+                        <i class="fa-solid fa-id-card-clip text-amber-600 mr-2"></i>বিভাগীয় কর্মচারী (Department Staff)
+                    </h3>
+                    <div id="staff-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BATCH 2023-24 EXCLUSIVE CORNER -->
+        <section id="tab-batch2324" class="tab-content hidden fade-in">
+            <!-- Access Gate View (Shown if Not Signed In, Wrong Session, or Pending) -->
+            <div id="batch2324-gate" class="hidden max-w-2xl mx-auto px-4 py-16 text-center">
+                <!-- Rendered dynamically by JS -->
+            </div>
+
+            <!-- Unlocked Exclusive Content (Shown only to Verified 2023-24 Students & CR Admin) -->
+            <div id="batch2324-unlocked">
+                <div class="bg-gradient-to-r from-navy-900 to-emerald-900 text-white py-10">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 mb-3">
+                                <i class="fa-solid fa-circle-check mr-1.5"></i>Verified Access • Session 2023–24
+                            </span>
+                            <h2 class="text-2xl md:text-3xl font-bold">ব্যাচ ২০২৩–২৪ কর্নার (Exclusive Hub)</h2>
+                            <p class="text-emerald-100 mt-1 text-sm md:text-base">আমাদের ব্যাচের জরুরি আপডেট, সাজেশন (Sure 6 & Backup Chapters) এবং সলভড PDF নোটস।</p>
+                        </div>
+                        <div id="batch-user-badge" class="bg-white/10 backdrop-blur-sm px-4 py-3 rounded-2xl border border-white/20 text-sm">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                    <!-- CR Notice Board -->
+                    <div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-4 flex items-center">
+                            <i class="fa-solid fa-thumbtack text-emerald-600 mr-2"></i>CR নোটিশ বোর্ড ও গুরুত্বপূর্ণ আপডেট
+                        </h3>
+                        <div id="cr-notices-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Suggestions & PDFs -->
+                    <div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-4 flex items-center">
+                            <i class="fa-solid fa-fire text-amber-500 mr-2"></i>এক্সাম সাজেশন (Sure 6 & Backup Chapters) এবং সলভড PDF
+                        </h3>
+                        <div id="cr-suggestions-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CR ADMIN PANEL TAB (Only visible to CR Admin) -->
+        <section id="tab-admin" class="tab-content hidden fade-in">
+            <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-amber-900 text-white py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-3">
+                        <i class="fa-solid fa-shield-halved mr-1.5"></i>Administrator Control Center
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-bold">CR Admin Panel</h2>
+                    <p class="text-slate-300 mt-1 text-sm md:text-base">পেন্ডিং স্টুডেন্ট ভেরিফিকেশন অ্যাপ্রুভ করুন এবং নতুন নোটিশ বা সাজেশন PDF পোস্ট করুন।</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                <!-- Pending Verification Requests Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                        <h3 class="text-lg font-bold text-navy-900 flex items-center">
+                            <i class="fa-solid fa-user-clock text-amber-500 mr-2"></i>Pending Verification Requests (ব্যাচ ২০২৩–২৪)
+                        </h3>
+                        <span id="pending-count-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">0 টি পেন্ডিং</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                    <th class="px-6 py-3 font-semibold">নাম</th>
+                                    <th class="px-6 py-3 font-semibold">ইমেইল</th>
+                                    <th class="px-6 py-3 font-semibold">সেশন</th>
+                                    <th class="px-6 py-3 font-semibold">রেজি নং</th>
+                                    <th class="px-6 py-3 font-semibold">স্ট্যাটাস</th>
+                                    <th class="px-6 py-3 font-semibold text-right">অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-users-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Post Notice / Suggestion PDF Form -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-navy-900 mb-1 flex items-center">
+                        <i class="fa-solid fa-pen-to-square text-emerald-600 mr-2"></i>নতুন নোটিশ বা সাজেশন PDF পোস্ট করুন
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-5">পোস্ট করলে তা সাথে সাথে নির্ধারিত সেকশনে (হোম বা ব্যাচ ২০২৩–২৪ কর্নার) আপডেট হয়ে যাবে।</p>
+                    <form id="admin-post-form" onsubmit="handleAdminPost(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <input type="text" id="post-title" required placeholder="শিরোনাম (যেমন: Taxation নতুন সাজেশন)" class="md:col-span-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm">
+                        <select id="post-type" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm">
+                            <option value="notice">Batch 23–24 নোটিশ</option>
+                            <option value="suggestion">Batch 23–24 সাজেশন / PDF</option>
+                            <option value="general">সাধারণ নোটিশ (হোম পেজ)</option>
+                        </select>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i>পোস্ট করুন
+                        </button>
+                        <input type="text" id="post-desc" required placeholder="সংক্ষিপ্ত বিবরণ বা কোন অধ্যায়গুলো পড়তে হবে..." class="md:col-span-3 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm">
+                        <input type="text" id="post-pdf" placeholder="PDF ফাইলের নাম (ঐচ্ছিক)" class="md:col-span-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm font-inter">
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Authentication Modal (Sign In / Sign Up) -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 fade-in my-8">
+            <!-- Header -->
+            <div class="bg-navy-900 px-6 py-5 text-white relative">
+                <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-user-shield text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold leading-tight">স্টুডেন্ট পোর্টাল অ্যাক্সেস</h3>
+                        <p class="text-xs text-emerald-300">হিসাববিজ্ঞান বিভাগ • সরকারি তিতুমীর কলেজ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+                <button id="auth-tab-signin" onclick="switchAuthMode('signin')" class="py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-600 bg-white">
+                    Sign In (লগইন)
+                </button>
+                <button id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-3 text-sm font-semibold text-slate-500 hover:text-navy-900">
+                    Sign Up (নিবন্ধন)
+                </button>
+            </div>
+
+            <div class="p-6">
+                <!-- Sign In Form -->
+                <form id="signin-form" onsubmit="handleSignIn(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Email অথবা Registration No</label>
+                        <input type="text" id="signin-identifier" required placeholder="যেমন: 2324001 বা admin@titumir.edu" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm font-inter">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                        <input type="password" id="signin-password" required placeholder="যেকোনো পাসওয়ার্ড দিন (ডেমো)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm font-inter">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i>Sign In করুন
+                    </button>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signup-form" onsubmit="handleSignUp(event)" class="hidden space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">পূর্ণ নাম (Full Name)</label>
+                        <input type="text" id="signup-name" required placeholder="যেমন: তানভীর আহমেদ" class="w-full px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">ইমেইল (Email)</label>
+                        <input type="email" id="signup-email" required placeholder="student@gmail.com" class="w-full px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm font-inter">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">সেশন (Session)</label>
+                            <select id="signup-session" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm font-inter bg-white">
+                                <option value="2023-24">2023-24</option>
+                                <option value="2024-25">2024-25</option>
+                                <option value="2022-23">2022-23</option>
+                                <option value="2021-22">2021-22</option>
+                                <option value="2020-21">2020-21</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">রেজিস্ট্রেশন নং</label>
+                            <input type="text" id="signup-reg" required placeholder="2324099" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm font-inter">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড (Password)</label>
+                        <input type="password" id="signup-password" required placeholder="কমপক্ষে ৪ অক্ষর" minlength="4" class="w-full px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm font-inter">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition shadow-md mt-2">
+                        <i class="fa-solid fa-user-plus mr-1.5"></i>অ্যাকাউন্ট তৈরি করুন
+                    </button>
+                    <p class="text-[11px] text-slate-500 text-center leading-relaxed">
+                        * 2023–24 সেশনের লিস্টে না থাকা রেজিস্ট্রেশন নম্বর দিয়ে সাইন আপ করলে তা <strong>Pending CR Approval</strong> অবস্থায় থাকবে।
+                    </p>
+                </form>
+
+                <!-- Demo Test Accounts Hint Box -->
+                <div class="mt-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1.5">
+                    <p class="font-bold text-amber-900 flex items-center">
+                        <i class="fa-solid fa-flask mr-1.5"></i>Demo Test Accounts (ক্লিক করে ফর্ম পূরণ করুন)
+                    </p>
+                    <div class="flex flex-col gap-1.5 pt-1">
+                        <button type="button" onclick="quickFillLogin('2324001', '1234')" class="text-left px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 hover:bg-emerald-50 hover:border-emerald-400 transition flex justify-between items-center">
+                            <span><strong class="text-emerald-700">2023–24 Verified:</strong> Reg <code class="font-inter">2324001</code></span>
+                            <span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">Unlocks</span>
+                        </button>
+                        <button type="button" onclick="quickFillLogin('2223001', '1234')" class="text-left px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 hover:bg-sky-50 hover:border-sky-400 transition flex justify-between items-center">
+                            <span><strong class="text-sky-700">Other Session (2022–23):</strong> Reg <code class="font-inter">2223001</code></span>
+                            <span class="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-bold">Locked</span>
+                        </button>
+                        <button type="button" onclick="quickFillLogin('admin@titumir.edu', 'admin123')" class="text-left px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 hover:bg-amber-100 hover:border-amber-400 transition flex justify-between items-center">
+                            <span><strong class="text-amber-800">CR Admin:</strong> <code class="font-inter">admin@titumir.edu</code></span>
+                            <span class="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold">Full Access</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal (Administration / Faculty / Staff) -->
+    <div id="faculty-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 fade-in">
+            <div class="bg-navy-900 p-6 text-white relative">
+                <button onclick="closeFacultyModal()" class="absolute top-4 right-4 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+                <div class="flex items-center space-x-4">
+                    <div id="modal-avatar" class="w-16 h-16 rounded-full bg-emerald-600 flex items-center justify-center text-2xl font-bold border-2 border-emerald-300"></div>
+                    <div>
+                        <h3 id="modal-name" class="text-xl font-bold"></h3>
+                        <p id="modal-designation" class="text-emerald-300 text-sm"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">পরিচিতি ও দায়িত্ব</p>
+                    <p id="modal-bio" class="text-slate-700 text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm text-slate-600 space-y-1.5">
+                    <p id="modal-phone-row" class="hidden"><i class="fa-solid fa-phone text-emerald-600 mr-2"></i><span id="modal-phone" class="font-inter font-semibold text-navy-900"></span></p>
+                    <p><i class="fa-solid fa-envelope text-emerald-600 mr-2"></i><span id="modal-email" class="font-inter"></span></p>
+                </div>
+                <button onclick="closeFacultyModal()" class="w-full py-2.5 rounded-xl bg-navy-900 text-white font-semibold hover:bg-navy-800 transition text-sm">
+                    বন্ধ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-xl border-l-4 border-emerald-500 flex items-center space-x-3 max-w-sm">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <h4 class="text-white font-bold text-base">হিসাববিজ্ঞান বিভাগ — সরকারি তিতুমীর কলেজ</h4>
+                <p class="text-xs text-emerald-300 font-inter mt-0.5">Dhaka Central University (DCU)</p>
+                <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1 text-emerald-400"></i>এ.কে. খন্দকার সড়ক, মহাখালী, ঢাকা-১২১২</p>
+            </div>
+            <div class="text-xs text-slate-400">
+                <p>Developed by <span class="text-emerald-400 font-semibold">Imran Ahamed</span>, Only for Department of Accounting Students</p>
+                <p class="mt-0.5 font-inter">© 2026 Academic Portal Demo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Pre-approved 2023-24 Registration Numbers (Simulated Database)
+        const preApproved2324RegNos = ['2324001', '2324002'];
+
+        // Initial Default Seed Users
+        const defaultUsers = [
+            { name: 'রাফি ইসলাম', email: 'rafi2324@titumir.edu', session: '2023-24', regNo: '2324001', password: '1234', role: 'student', status: 'verified' },
+            { name: 'সাদিয়া আক্তার', email: 'sadia2324@titumir.edu', session: '2023-24', regNo: '2324002', password: '1234', role: 'student', status: 'verified' },
+            { name: 'নাঈম হাসান', email: 'naim2223@titumir.edu', session: '2022-23', regNo: '2223001', password: '1234', role: 'student', status: 'verified' },
+            { name: 'CR Admin', email: 'admin@titumir.edu', session: '2023-24', regNo: 'ADMIN01', password: 'admin123', role: 'admin', status: 'verified' }
+        ];
+
+        let usersDB = JSON.parse(localStorage.getItem('acc_dept_users')) || defaultUsers;
+        let currentUser = JSON.parse(localStorage.getItem('acc_dept_current_user')) || null;
+
+        function saveUsersDB() {
+            localStorage.setItem('acc_dept_users', JSON.stringify(usersDB));
+        }
+
+        function saveCurrentUser(user) {
+            currentUser = user;
+            if (user) {
+                localStorage.setItem('acc_dept_current_user', JSON.stringify(user));
+            } else {
+                localStorage.removeItem('acc_dept_current_user');
+            }
+        }
+
+        // Sample Data for All Years
+        const yearData = {
+            '1st': {
+                title: 'BBA 1st Year (Session 2024–25)',
+                notices: [
+                    { title: 'Principles of Accounting ওরিয়েন্টেশন ক্লাস', date: '১৪ ডিসেম্বর ২০২৬' },
+                    { title: 'রোল নম্বর যাচাইকরণ ও ফাইল জমা', date: '১০ ডিসেম্বর ২০২৬' }
+                ],
+                pdfs: ['BBA_1st_Year_Syllabus.pdf', 'Class_Routine_1st_Year.pdf'],
+                routine: [
+                    { day: 'রবিবার', time: '09:30 AM - 10:30 AM', subject: 'Principles of Accounting', room: '201' },
+                    { day: 'সোমবার', time: '11:00 AM - 12:00 PM', subject: 'Microeconomics', room: '204' },
+                    { day: 'বুধবার', time: '09:30 AM - 10:30 AM', subject: 'Business Mathematics', room: '201' }
+                ]
+            },
+            '2nd': {
+                title: 'BBA 2nd Year (Session 2023–24)',
+                notices: [
+                    { title: 'Intermediate Accounting ইনকোর্স সিলেবাস প্রকাশ', date: '১৮ ডিসেম্বর ২০২৬' },
+                    { title: 'Taxation ব্যবহারিক খাতা জমা দেওয়ার নোটিশ', date: '১১ ডিসেম্বর ২০২৬' }
+                ],
+                pdfs: ['BBA_2nd_Year_Syllabus.pdf', 'Intermediate_Acc_Routine.pdf'],
+                routine: [
+                    { day: 'রবিবার', time: '09:30 AM - 10:30 AM', subject: 'Intermediate Accounting', room: '302' },
+                    { day: 'মঙ্গলবার', time: '10:30 AM - 11:30 AM', subject: 'Taxation in Bangladesh', room: '305' },
+                    { day: 'বৃহস্পতিবার', time: '12:00 PM - 01:00 PM', subject: 'Business Statistics', room: '302' }
+                ]
+            },
+            '3rd': {
+                title: 'BBA 3rd Year (Session 2022–23)',
+                notices: [
+                    { title: 'Cost Accounting কেস স্টাডি সাবমিশন', date: '১৬ ডিসেম্বর ২০২৬' },
+                    { title: 'ফাইনাল ফরম ফিলাপের সময়সূচি', date: '০৮ ডিসেম্বর ২০২৬' }
+                ],
+                pdfs: ['BBA_3rd_Year_Syllabus.pdf', 'Cost_Accounting_Notes.pdf'],
+                routine: [
+                    { day: 'সোমবার', time: '09:30 AM - 10:30 AM', subject: 'Cost Accounting', room: '401' },
+                    { day: 'বুধবার', time: '11:00 AM - 12:00 PM', subject: 'Auditing & Assurance', room: '403' },
+                    { day: 'বৃহস্পতিবার', time: '09:30 AM - 10:30 AM', subject: 'Financial Management', room: '401' }
+                ]
+            },
+            '4th': {
+                title: 'BBA 4th Year (Session 2021–22)',
+                notices: [
+                    { title: 'মৌখিক পরীক্ষা (Viva-Voce) বোর্ড তালিকা', date: '১২ ডিসেম্বর ২০২৬' },
+                    { title: 'টার্ম পেপার ডিফেন্স নির্দেশিকা', date: '০৫ ডিসেম্বর ২০২৬' }
+                ],
+                pdfs: ['BBA_4th_Year_Syllabus.pdf', 'Viva_Guidelines.pdf'],
+                routine: [
+                    { day: 'রবিবার', time: '11:00 AM - 12:00 PM', subject: 'Accounting Theory', room: '501' },
+                    { day: 'মঙ্গলবার', time: '09:30 AM - 10:30 AM', subject: 'Corporate Reporting', room: '502' }
+                ]
+            },
+            'masters': {
+                title: 'Masters (MBA Final / Preliminary)',
+                notices: [
+                    { title: 'সেমিস্টার ফাইনাল পরীক্ষার রুটিন সংশোধনী', date: '১৩ ডিসেম্বর ২০২৬' }
+                ],
+                pdfs: ['MBA_Syllabus.pdf', 'Exam_Schedule_MBA.pdf'],
+                routine: [
+                    { day: 'শনিবার', time: '02:30 PM - 04:00 PM', subject: 'Advanced Financial Accounting', room: '505' }
+                ]
+            }
+        };
+
+        // College Administration: Principal & Vice Principal
+        const adminLeaders = [
+            { id: 'adm-1', initials: 'ড.স', photo: 'https://i.ibb.co.com/FqdJBxMr/938189404-29917579454525039-7646784041067813388-n.jpg', name: 'ড. সদরুদ্দিন আহমদ', designation: 'অধ্যক্ষ, সরকারি তিতুমীর কলেজ', bio: '২২টি বিভাগ ও বিপুল সংখ্যক শিক্ষার্থী নিয়ে সরকারি তিতুমীর কলেজের ডিজিটাল অটোমেশন, একাডেমিক মানোন্নয়ন ও সার্বিক নেতৃত্ব প্রদান করেন।', email: 'principal@titumir.edu.bd', phone: '' },
+            { id: 'adm-2', initials: 'আ.আ', photo: 'https://i.ibb.co.com/67myFktm/Alaya-Akter-3-472x510.jpg', name: 'অধ্যাপক আলেয়া আক্তার', designation: 'উপাধ্যক্ষ, সরকারি তিতুমীর কলেজ', bio: 'ভর্তি, ফরম ফিলাপ, ফি জমা, বৃত্তি, শৃঙ্খলা এবং শিক্ষার্থী-অভিভাবক-অ্যালামনাই সমন্বয় কার্যক্রম তদারকি করেন।', email: 'viceprincipal@titumir.edu.bd', phone: '' }
+        ];
+
+        // Seniority Rank Map (lower number = higher seniority)
+        const rankOrder = {
+            'Professor': 1,
+            'Associate Professor': 2,
+            'Assistant Professor': 3,
+            'Lecturer': 4
+        };
+
+        // Department Faculty from uploaded sheet (#1 retired removed; #2 is Department Head)
+        const facultyMembers = [
+            { id: 'fac-2', initials: 'ছা.ফ', name: 'জনাব ছালেহ আহম্মদ ফকির', designation: 'বিভাগীয় প্রধান ও অধ্যাপক', rank: 'Professor', seniorityIndex: 1, isHead: true, bio: 'হিসাববিজ্ঞান বিভাগের বর্তমান বিভাগীয় প্রধান ও অধ্যাপক।', email: 'dept.acc@titumir.edu.bd', phone: '০১৭১৯৯৯৩৪৫৯' },
+            { id: 'fac-3', initials: 'দে.হো', name: 'জনাব মোঃ দেলোয়ার হোসেন', designation: 'অধ্যাপক', rank: 'Professor', seniorityIndex: 2, isHead: false, bio: 'হিসাববিজ্ঞান বিভাগের সম্মানিত অধ্যাপক।', email: 'dept.acc@titumir.edu.bd', phone: '০১৭১৫৬৪৯১০৪' },
+            { id: 'fac-4', initials: 'মাহ.আ', name: 'জনাব মুহাম্মদ মাহবুব-উল-আলম', designation: 'অধ্যাপক', rank: 'Professor', seniorityIndex: 3, isHead: false, bio: 'হিসাববিজ্ঞান বিভাগের সম্মানিত অধ্যাপক।', email: 'dept.acc@titumir.edu.bd', phone: '০১৭১১০৪১০৪১' },
+            { id: 'fac-5', initials: 'সুর.বি', name: 'জনাব সুরাইয়া বিলকিস', designation: 'সহযোগী অধ্যাপক', rank: 'Associate Professor', seniorityIndex: 1, isHead: false, bio: 'হিসাববিজ্ঞান বিভাগের সম্মানিত সহযোগী অধ্যাপক।', email: 'dept.acc@titumir.edu.bd', phone: '০১৭১৮৪৪২২৪২' },
+            { id: 'fac-6', initials: 'আফ.সু', name: 'জনাব মোসাঃ আফরোজা সুলতানা', designation: 'সহকারী অধ্যাপক', rank: 'Assistant Professor', seniorityIndex: 1, isHead: false, bio: 'হিসাববিজ্ঞান বিভাগের সম্মানিত সহকারী অধ্যাপক।', email: 'dept.acc@titumir.edu.bd', phone: '০১৭২৭৫৭০৫৪০' },
+            { id: 'fac-7', initials: 'লা.আ', name: 'জনাব লাবনী আক্তার', designation: 'সহকারী অধ্যাপক', rank: 'Assistant Professor', seniorityIndex: 2, isHead: false, bio: 'হিসাববিজ্ঞান বিভাগের সম্মানিত সহকারী অধ্যাপক।', email: 'dept.acc@titumir.edu.bd', phone: '০১৭৭৪৫২৫৪৫২' },
+            { id: 'fac-8', initials: 'তা.ই', name: 'জনাব তানভীন ইসলাম', designation: 'সহকারী অধ্যাপক', rank: 'Assistant Professor', seniorityIndex: 3, isHead: false, bio: 'হিসাববিজ্ঞান বিভাগের সম্মানিত সহকারী অধ্যাপক।', email: 'dept.acc@titumir.edu.bd', phone: '০১৭৩২০৯৫৭৭০' },
+            { id: 'fac-9', initials: 'ই.আ', name: 'জনাব ইব্রাহীম আহসান', designation: 'সহকারী অধ্যাপক', rank: 'Assistant Professor', seniorityIndex: 4, isHead: false, bio: 'হিসাববিজ্ঞান বিভাগের সম্মানিত সহকারী অধ্যাপক।', email: 'dept.acc@titumir.edu.bd', phone: '০১৭২২২৭৬৮৭৪' }
+        ].sort((a, b) => (rankOrder[a.rank] - rankOrder[b.rank]) || (a.seniorityIndex - b.seniorityIndex));
+
+        // Department Staff (Updated with real data)
+        const deptStaff = [
+            { id: 'stf-1', initials: 'র.ই', name: 'রফিকুল ইসলাম', designation: 'প্রধান অফিস সহকারী', bio: 'ফাইল সংরক্ষণ, নোটিশ বিতরণ ও বিভাগীয় অফিস সংক্রান্ত প্রধান দায়িত্ব।', email: 'office.acc@titumir.edu.bd', phone: '+880 1913-055146' },
+            { id: 'stf-2', initials: 'শি', name: 'শিরিন', designation: 'বিভাগীয় কর্মচারী', bio: 'হিসাববিজ্ঞান বিভাগের অফিস ও একাডেমিক কাজে সহায়তা প্রদান।', email: 'office.acc@titumir.edu.bd', phone: '' },
+            { id: 'stf-3', initials: 'আ.আ', name: 'আল-আমিন', designation: 'বিভাগীয় কর্মচারী', bio: 'ক্লাসরুম ব্যবস্থাপনা, খাতা আদান-প্রদান ও বিভাগীয় সহায়তা।', email: 'office.acc@titumir.edu.bd', phone: '+880 1773-001911' }
+        ];
+
+        // Batch 2023-24 Initial Data
+        let crNotices = JSON.parse(localStorage.getItem('acc_dept_cr_notices')) || [
+            { title: 'আগামী রবিবারের স্পেশাল ক্লাস রুম পরিবর্তন', desc: 'রবিবার সকাল ৯:৩০ এর Intermediate Accounting ক্লাস রুম ৩০২ এর পরিবর্তে ৩০৫ এ অনুষ্ঠিত হবে। সবাই সময়মতো উপস্থিত থেকো।', date: '১৯ ডিসেম্বর ২০২৬' },
+            { title: 'ইনকোর্স পরীক্ষার অ্যাসাইনমেন্ট কভার পেজ', desc: 'অ্যাসাইনমেন্টের কভার পেজ ফরম্যাট সবার গ্রুপে ও নিচের PDF সেকশনে দেওয়া আছে। একই ফরম্যাটে প্রিন্ট করে জমা দেবে।', date: '১৭ ডিসেম্বর ২০২৬' }
+        ];
+
+        let crSuggestions = JSON.parse(localStorage.getItem('acc_dept_cr_suggestions')) || [
+            { tag: 'Sure 6 + Backup', title: 'Intermediate Accounting ফাইনাল সাজেশন', desc: 'গুরুত্বপূর্ণ ৬টি অধ্যায় + ২টি ব্যাকআপ অধ্যায়ের বিগত ১০ বছরের বোর্ড প্রশ্ন বিশ্লেষণ।', pdfName: 'Int_Acc_Suggestion_2324.pdf' },
+            { tag: 'Solved PDF', title: 'Taxation in Bangladesh ম্যাথ সলিউশন', desc: 'বেতন, গৃহ-সম্পত্তি ও কৃষি আয় খাতের সম্পূর্ণ সমাধানকৃত নোটস PDF।', pdfName: 'Tax_Math_Solved_2324.pdf' },
+            { tag: 'Formula Sheet', title: 'Business Mathematics শর্ট ফর্মুলা ও টেকনিক', desc: 'ম্যাট্রিক্স, লগারিদম ও অর্থায়নের গণিতের সব সূত্র এক পেজে।', pdfName: 'Biz_Math_Formulas.pdf' }
+        ];
+
+        // Tab Switching
+        function switchTab(tabId) {
+            if (tabId === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
+                showToast('এই সেকশনটি শুধুমাত্র CR Admin-এর জন্য সংরক্ষিত!');
+                return;
+            }
+
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.id === 'nav-admin-btn' && (!currentUser || currentUser.role !== 'admin')) return;
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-emerald-600 text-white';
+                } else if (btn.dataset.tab === 'batch2324') {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600 hover:text-white';
+                } else if (btn.dataset.tab === 'admin') {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-amber-300 border border-amber-500/40 hover:bg-amber-500 hover:text-navy-900';
+                } else {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-200 hover:bg-white/10';
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.id === 'mobile-nav-admin-btn' && (!currentUser || currentUser.role !== 'admin')) return;
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium bg-emerald-600 text-white';
+                } else if (btn.dataset.tab === 'batch2324') {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600 hover:text-white';
+                } else if (btn.dataset.tab === 'admin') {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-amber-300 border border-amber-500/40 hover:bg-amber-500 hover:text-navy-900';
+                } else {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10';
+                }
+            });
+
+            if (tabId === 'batch2324') updateBatch2324Access();
+            if (tabId === 'admin') renderAdminPendingTable();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Auth UI Update
+        function updateAuthUI() {
+            const desktopArea = document.getElementById('desktop-auth-area');
+            const mobileArea = document.getElementById('mobile-auth-area');
+            const adminNavDesktop = document.getElementById('nav-admin-btn');
+            const adminNavMobile = document.getElementById('mobile-nav-admin-btn');
+            const lockIcon = document.getElementById('nav-lock-icon');
+            const mobileLockIcon = document.getElementById('mobile-nav-lock-icon');
+
+            if (currentUser) {
+                const isAdmin = currentUser.role === 'admin';
+                const isVerified2324 = isAdmin || (currentUser.session === '2023-24' && currentUser.status === 'verified');
+
+                if (lockIcon) lockIcon.className = isVerified2324 ? 'fa-solid fa-star mr-1.5' : 'fa-solid fa-lock mr-1.5';
+                if (mobileLockIcon) mobileLockIcon.className = isVerified2324 ? 'fa-solid fa-star mr-2 w-5' : 'fa-solid fa-lock mr-2 w-5';
+
+                adminNavDesktop.classList.toggle('hidden', !isAdmin);
+                adminNavMobile.classList.toggle('hidden', !isAdmin);
+
+                const badgeColor = isAdmin ? 'bg-amber-500 text-navy-900' : (currentUser.status === 'pending' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-600 text-white');
+                const shortRole = isAdmin ? 'CR Admin' : `${currentUser.session}`;
+
+                desktopArea.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${badgeColor}">
+                            ${currentUser.name} <span class="opacity-80 font-inter">(${shortRole})</span>
+                        </span>
+                        <button onclick="handleLogout()" title="Logout" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-rose-600 text-white text-xs font-semibold transition">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                `;
+                mobileArea.innerHTML = `
+                    <div class="flex items-center justify-between bg-white/10 px-3 py-2 rounded-lg">
+                        <div class="text-xs text-white">
+                            <p class="font-bold">${currentUser.name}</p>
+                            <p class="text-emerald-300 font-inter">${currentUser.session} • ${currentUser.status}</p>
+                        </div>
+                        <button onclick="handleLogout(); toggleMobileMenu()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">
+                            Logout
+                        </button>
+                    </div>
+                `;
+            } else {
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock mr-1.5';
+                if (mobileLockIcon) mobileLockIcon.className = 'fa-solid fa-lock mr-2 w-5';
+                adminNavDesktop.classList.add('hidden');
+                adminNavMobile.classList.add('hidden');
+
+                desktopArea.innerHTML = `
+                    <button onclick="openAuthModal('signin')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-navy-900 hover:bg-emerald-50 transition shadow-sm">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5 text-emerald-600"></i>Sign In / Sign Up
+                    </button>
+                `;
+                mobileArea.innerHTML = `
+                    <button onclick="openAuthModal('signin'); toggleMobileMenu()" class="w-full py-2.5 rounded-lg text-sm font-semibold bg-white text-navy-900 hover:bg-emerald-50 transition">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5 text-emerald-600"></i>Sign In / Sign Up
+                    </button>
+                `;
+            }
+
+            updateBatch2324Access();
+        }
+
+        // Batch 2023-24 Gate Logic
+        function updateBatch2324Access() {
+            const gate = document.getElementById('batch2324-gate');
+            const unlocked = document.getElementById('batch2324-unlocked');
+            const badge = document.getElementById('batch-user-badge');
+
+            if (!currentUser) {
+                unlocked.classList.add('hidden');
+                gate.classList.remove('hidden');
+                gate.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-8 md:p-12">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-navy-900 text-emerald-400 flex items-center justify-center text-3xl mb-5 shadow-md">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-900 mb-2">সাইন ইন প্রয়োজন (Sign In Required)</h3>
+                        <p class="text-slate-600 text-sm md:text-base mb-6 leading-relaxed">
+                            <strong>ব্যাচ ২০২৩–২৪ কর্নার</strong> শুধুমাত্র ভেরিফায়েড ২০২৩–২৪ সেশনের শিক্ষার্থীদের জন্য সংরক্ষিত। অনুগ্রহ করে তোমার ইমেইল বা রেজিস্ট্রেশন নম্বর দিয়ে লগইন করো।
+                        </p>
+                        <button onclick="openAuthModal('signin')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-lg">
+                            <i class="fa-solid fa-right-to-bracket mr-2"></i>Sign In / Sign Up করুন
+                        </button>
+                    </div>
+                `;
+            } else if (currentUser.role === 'admin' || (currentUser.session === '2023-24' && currentUser.status === 'verified')) {
+                gate.classList.add('hidden');
+                unlocked.classList.remove('hidden');
+                badge.innerHTML = `
+                    <p class="text-xs text-emerald-200 font-medium">${currentUser.role === 'admin' ? 'Administrator' : 'Verified Student'}</p>
+                    <p class="font-bold text-white">${currentUser.name} <span class="text-xs font-inter text-emerald-300">(${currentUser.regNo})</span></p>
+                `;
+                renderBatchCorner();
+            } else if (currentUser.session === '2023-24' && currentUser.status === 'pending') {
+                unlocked.classList.add('hidden');
+                gate.classList.remove('hidden');
+                gate.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-amber-200 shadow-lg p-8 md:p-12">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mb-5">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-3">Pending CR Approval</span>
+                        <h3 class="text-2xl font-bold text-navy-900 mb-2">তোমার অ্যাকাউন্টটি ভেরিফিকেশনের অপেক্ষায় আছে</h3>
+                        <p class="text-slate-600 text-sm md:text-base mb-4 leading-relaxed">
+                            প্রিয় <strong>${currentUser.name}</strong> (রেজি: <code class="font-inter font-bold">${currentUser.regNo}</code>), তোমার রেজিস্ট্রেশন নম্বরটি প্রি-অ্যাপ্রুভড লিস্টে ছিল না। <strong>CR Admin</strong> যাচাই করে অ্যাপ্রুভ করলেই এই কর্নারটি আনলক হয়ে যাবে।
+                        </p>
+                        <p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            ডেমো টেস্ট টিপস: <strong>admin@titumir.edu</strong> দিয়ে লগইন করে <strong>CR Admin</strong> ট্যাব থেকে নিজেকে Approve করে আবার লগইন করো!
+                        </p>
+                    </div>
+                `;
+            } else {
+                unlocked.classList.add('hidden');
+                gate.classList.remove('hidden');
+                gate.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-rose-200 shadow-lg p-8 md:p-12">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mb-5">
+                            <i class="fa-solid fa-ban"></i>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-3">Access Restricted</span>
+                        <h3 class="text-2xl font-bold text-navy-900 mb-2">প্রবেশাধিকার সংরক্ষিত</h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            দুঃখিত <strong>${currentUser.name}</strong>, তুমি বর্তমানে <strong>${currentUser.session}</strong> সেশনের শিক্ষার্থী হিসেবে সাইন ইন আছো। এই সেকশনটি শুধুমাত্র ভেরিফায়েড <strong>২০২৩–২৪</strong> সেশনের শিক্ষার্থীদের জন্য।
+                        </p>
+                        <button onclick="switchTab('years')" class="mt-6 px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition">
+                            সকল বর্ষের তথ্যে ফিরে যাও
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Auth Modal Controls
+        function openAuthModal(mode = 'signin') {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            switchAuthMode(mode);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function switchAuthMode(mode) {
+            const signInForm = document.getElementById('signin-form');
+            const signUpForm = document.getElementById('signup-form');
+            const tabIn = document.getElementById('auth-tab-signin');
+            const tabUp = document.getElementById('auth-tab-signup');
+
+            if (mode === 'signin') {
+                signInForm.classList.remove('hidden');
+                signUpForm.classList.add('hidden');
+                tabIn.className = 'py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-600 bg-white';
+                tabUp.className = 'py-3 text-sm font-semibold text-slate-500 hover:text-navy-900';
+            } else {
+                signInForm.classList.add('hidden');
+                signUpForm.classList.remove('hidden');
+                tabUp.className = 'py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-600 bg-white';
+                tabIn.className = 'py-3 text-sm font-semibold text-slate-500 hover:text-navy-900';
+            }
+        }
+
+        function quickFillLogin(identifier, password) {
+            switchAuthMode('signin');
+            document.getElementById('signin-identifier').value = identifier;
+            document.getElementById('signin-password').value = password;
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('signin-identifier').value.trim().toLowerCase();
+            const password = document.getElementById('signin-password').value;
+
+            const user = usersDB.find(u =>
+                u.email.toLowerCase() === identifier || u.regNo.toLowerCase() === identifier
+            );
+
+            if (!user) {
+                showToast('এই ইমেইল বা রেজিস্ট্রেশন নম্বর দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি!');
+                return;
+            }
+
+            if (user.password !== password && password.length === 0) {
+                showToast('পাসওয়ার্ড ভুল হয়েছে!');
+                return;
+            }
+
+            saveCurrentUser(user);
+            closeAuthModal();
+            updateAuthUI();
+            showToast(`স্বাগতম, ${user.name}! সফলভাবে সাইন ইন হয়েছে।`);
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim().toLowerCase();
+            const session = document.getElementById('signup-session').value;
+            const regNo = document.getElementById('signup-reg').value.trim().toUpperCase();
+            const password = document.getElementById('signup-password').value;
+
+            if (usersDB.some(u => u.email.toLowerCase() === email || u.regNo.toUpperCase() === regNo)) {
+                showToast('এই ইমেইল বা রেজিস্ট্রেশন নম্বর দিয়ে ইতিমধ্যে অ্যাকাউন্ট খোলা হয়েছে!');
+                return;
+            }
+
+            let status = 'verified';
+            if (session === '2023-24' && !preApproved2324RegNos.includes(regNo)) {
+                status = 'pending';
+            }
+
+            const newUser = { name, email, session, regNo, password, role: 'student', status };
+            usersDB.push(newUser);
+            saveUsersDB();
+            saveCurrentUser(newUser);
+
+            closeAuthModal();
+            updateAuthUI();
+            if (status === 'pending') {
+                showToast('নিবন্ধন সম্পন্ন! তোমার অ্যাকাউন্টটি Pending CR Approval অবস্থায় আছে।');
+            } else {
+                showToast(`অভিনন্দন ${name}! তোমার অ্যাকাউন্ট অটো-ভেরিফাই হয়েছে।`);
+            }
+            e.target.reset();
+        }
+
+        function handleLogout() {
+            saveCurrentUser(null);
+            updateAuthUI();
+            switchTab('home');
+            showToast('সফলভাবে লগআউট হয়েছে।');
+        }
+
+        // Render Admin Pending Table
+        function renderAdminPendingTable() {
+            const tbody = document.getElementById('pending-users-tbody');
+            const countBadge = document.getElementById('pending-count-badge');
+            const pendingUsers = usersDB.filter(u => u.status === 'pending');
+
+            countBadge.textContent = `${pendingUsers.length} টি পেন্ডিং`;
+
+            if (pendingUsers.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-slate-500 text-sm">
+                            <i class="fa-regular fa-circle-check text-emerald-500 text-2xl mb-2 block"></i>
+                            বর্তমানে কোনো পেন্ডিং ভেরিফিকেশন রিকোয়েস্ট নেই।
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = pendingUsers.map(u => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-3.5 font-semibold text-navy-900">${u.name}</td>
+                    <td class="px-6 py-3.5 text-slate-600 font-inter text-xs">${u.email}</td>
+                    <td class="px-6 py-3.5 font-inter text-xs font-semibold">${u.session}</td>
+                    <td class="px-6 py-3.5 font-inter text-xs font-bold text-navy-900">${u.regNo}</td>
+                    <td class="px-6 py-3.5">
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Pending</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right">
+                        <button onclick="approveUser('${u.regNo}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
+                            <i class="fa-solid fa-check mr-1"></i>Approve
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function approveUser(regNo) {
+            const target = usersDB.find(u => u.regNo === regNo);
+            if (target) {
+                target.status = 'verified';
+                saveUsersDB();
+                renderAdminPendingTable();
+                showToast(`${target.name} (${regNo}) সফলভাবে Approve করা হয়েছে!`);
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Year Hub Renderer
+        function selectYear(yearKey) {
+            document.querySelectorAll('.year-btn').forEach(btn => {
+                if (btn.dataset.year === yearKey) {
+                    btn.className = 'year-btn px-4 py-2 rounded-xl text-sm font-semibold border transition bg-navy-900 text-white border-navy-900 shadow-sm';
+                } else {
+                    btn.className = 'year-btn px-4 py-2 rounded-xl text-sm font-semibold border transition bg-white text-slate-700 border-slate-300 hover:border-emerald-600';
+                }
+            });
+
+            const data = yearData[yearKey];
+            const container = document.getElementById('year-content-area');
+            container.innerHTML = `
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <h3 class="font-bold text-navy-900 mb-3 flex items-center">
+                            <i class="fa-solid fa-bullhorn text-emerald-600 mr-2"></i>নোটিশ বোর্ড
+                        </h3>
+                        <div class="space-y-3">
+                            ${data.notices.map(n => `
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <p class="text-sm font-semibold text-navy-900">${n.title}</p>
+                                    <p class="text-xs text-slate-500 mt-1">${n.date}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <h3 class="font-bold text-navy-900 mb-3 flex items-center">
+                            <i class="fa-solid fa-file-pdf text-rose-600 mr-2"></i>ডাউনলোড রিসোর্স
+                        </h3>
+                        <div class="space-y-2.5">
+                            ${data.pdfs.map(pdf => `
+                                <button onclick="showToast('ডেমো ডাউনলোড: ${pdf}')" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50 text-sm font-medium text-slate-700 transition">
+                                    <span>${pdf}</span>
+                                    <i class="fa-solid fa-download text-emerald-600"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden self-start">
+                    <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+                        <h3 class="font-bold text-base"><i class="fa-solid fa-calendar-week text-emerald-400 mr-2"></i>${data.title} — ক্লাস রুটিন</h3>
+                        <span class="text-xs bg-white/10 px-2.5 py-1 rounded-md">নমুনা</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                    <th class="px-6 py-3 font-semibold">বার</th>
+                                    <th class="px-6 py-3 font-semibold">সময়</th>
+                                    <th class="px-6 py-3 font-semibold">বিষয় (Course)</th>
+                                    <th class="px-6 py-3 font-semibold">রুম নং</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm">
+                                ${data.routine.map(r => `
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="px-6 py-3.5 font-semibold text-navy-900">${r.day}</td>
+                                        <td class="px-6 py-3.5 text-slate-600 font-inter text-xs">${r.time}</td>
+                                        <td class="px-6 py-3.5 text-emerald-800 font-medium">${r.subject}</td>
+                                        <td class="px-6 py-3.5"><span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">${r.room}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Administration, Seniority-Ordered Faculty & Staff
+        function renderFaculty() {
+            const statFaculty = document.getElementById('stat-faculty-count');
+            if (statFaculty) statFaculty.textContent = `${facultyMembers.length} জন`;
+
+            const adminGrid = document.getElementById('admin-leaders-grid');
+            adminGrid.innerHTML = adminLeaders.map(a => `
+                <div class="bg-white rounded-2xl border-2 border-emerald-600/30 shadow-sm hover:shadow-md transition p-6 flex flex-col">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-16 h-16 rounded-2xl bg-navy-900 text-emerald-300 flex items-center justify-center font-bold text-base shrink-0 shadow overflow-hidden">
+                            ${a.photo ? `<img src="${a.photo}" alt="${a.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><span class="hidden">${a.initials}</span>` : a.initials}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-lg">${a.name}</h4>
+                            <p class="text-xs font-semibold text-emerald-700 font-inter">${a.designation}</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-grow mb-4">${a.bio}</p>
+                    <button onclick="openProfileModal('admin', '${a.id}')" class="w-full py-2 rounded-xl border border-slate-300 text-navy-900 hover:bg-navy-900 hover:text-white text-sm font-semibold transition">
+                        বিস্তারিত দেখুন
+                    </button>
+                </div>
+            `).join('');
+
+            const grid = document.getElementById('faculty-grid');
+            grid.innerHTML = facultyMembers.map((f, idx) => `
+                <div class="bg-white rounded-2xl ${f.isHead ? 'border-2 border-emerald-600/60' : 'border border-slate-200'} shadow-sm hover:shadow-md transition p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-navy-900 to-emerald-700 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow overflow-hidden">
+                                ${f.photo ? `<img src="${f.photo}" alt="${f.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><span class="hidden">${f.initials}</span>` : f.initials}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-base">${f.name}</h4>
+                                <p class="text-xs font-semibold text-emerald-700">${f.designation}</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-inter font-bold px-2 py-0.5 rounded ${f.isHead ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">${f.isHead ? 'HEAD' : '#' + (idx + 1)}</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-grow mb-3">${f.bio}</p>
+                    ${f.phone ? `<p class="text-xs text-slate-700 font-medium mb-4 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100"><i class="fa-solid fa-phone text-emerald-600 mr-1.5"></i>${f.phone}</p>` : ''}
+                    <button onclick="openProfileModal('faculty', '${f.id}')" class="w-full py-2.5 rounded-xl border border-slate-300 text-navy-900 hover:bg-navy-900 hover:text-white text-sm font-semibold transition">
+                        বিস্তারিত দেখুন (View Profile)
+                    </button>
+                </div>
+            `).join('');
+
+            const staffGrid = document.getElementById('staff-grid');
+            staffGrid.innerHTML = deptStaff.map(s => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-5 flex flex-col">
+                    <div class="flex items-center space-x-3.5 mb-3">
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden">
+                            ${s.photo ? `<img src="${s.photo}" alt="${s.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><span class="hidden">${s.initials}</span>` : s.initials}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">${s.name}</h4>
+                            <p class="text-xs font-medium text-slate-600">${s.designation}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed flex-grow mb-3">${s.bio}</p>
+                    ${s.phone ? `<p class="text-xs text-slate-700 font-medium mb-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100 font-inter"><i class="fa-solid fa-phone text-amber-600 mr-1.5"></i>${s.phone}</p>` : ''}
+                    <button onclick="openProfileModal('staff', '${s.id}')" class="w-full py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-900 hover:text-white text-xs font-semibold transition">
+                        যোগাযোগ ও তথ্য
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openProfileModal(group, id) {
+            const source = group === 'admin' ? adminLeaders : (group === 'staff' ? deptStaff : facultyMembers);
+            const item = source.find(x => x.id === id);
+            if (!item) return;
+
+            const modalAvatar = document.getElementById('modal-avatar');
+            modalAvatar.className = 'w-16 h-16 rounded-full bg-emerald-600 flex items-center justify-center text-2xl font-bold border-2 border-emerald-300 overflow-hidden shrink-0';
+            modalAvatar.innerHTML = item.photo
+                ? `<img src="${item.photo}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${item.initials}'">`
+                : item.initials;
+
+            document.getElementById('modal-name').textContent = item.name;
+            document.getElementById('modal-designation').textContent = item.designation;
+            document.getElementById('modal-bio').textContent = item.bio;
+            document.getElementById('modal-email').textContent = item.email || 'N/A';
+
+            const phoneRow = document.getElementById('modal-phone-row');
+            if (item.phone) {
+                document.getElementById('modal-phone').textContent = item.phone;
+                phoneRow.classList.remove('hidden');
+            } else {
+                phoneRow.classList.add('hidden');
+            }
+
+            document.getElementById('faculty-modal').classList.remove('hidden');
+        }
+
+        function closeFacultyModal() {
+            document.getElementById('faculty-modal').classList.add('hidden');
+        }
+
+        // Render Batch 2023-24 Corner
+        function renderBatchCorner() {
+            const noticeList = document.getElementById('cr-notices-list');
+            noticeList.innerHTML = crNotices.map(n => `
+                <div class="bg-white rounded-2xl border-l-4 border-emerald-600 border-y border-r border-slate-200 p-5 shadow-sm">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <h4 class="font-bold text-navy-900">${n.title}</h4>
+                        <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md shrink-0">${n.date}</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">${n.desc}</p>
+                </div>
+            `).join('');
+
+            const sugList = document.getElementById('cr-suggestions-list');
+            sugList.innerHTML = crSuggestions.map(s => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-5 flex flex-col">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">${s.tag}</span>
+                        <i class="fa-solid fa-file-pdf text-rose-500 text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-navy-900 text-base mb-2">${s.title}</h4>
+                    <p class="text-sm text-slate-600 flex-grow mb-4">${s.desc}</p>
+                    <button onclick="showToast('ডাউনলোড শুরু হচ্ছে: ${s.pdfName}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition flex items-center justify-center">
+                        <i class="fa-solid fa-download mr-2"></i>${s.pdfName}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Admin Post Handler
+        function handleAdminPost(e) {
+            e.preventDefault();
+            const title = document.getElementById('post-title').value.trim();
+            const type = document.getElementById('post-type').value;
+            const desc = document.getElementById('post-desc').value.trim();
+            const pdfName = document.getElementById('post-pdf').value.trim() || 'CR_Update_2324.pdf';
+
+            if (type === 'notice') {
+                crNotices.unshift({ title, desc, date: 'এইমাত্র' });
+                localStorage.setItem('acc_dept_cr_notices', JSON.stringify(crNotices));
+            } else if (type === 'suggestion') {
+                crSuggestions.unshift({ tag: 'New Upload', title, desc, pdfName });
+                localStorage.setItem('acc_dept_cr_suggestions', JSON.stringify(crSuggestions));
+            } else if (type === 'general') {
+                const homeList = document.getElementById('home-notices-list');
+                if (homeList) {
+                    const div = document.createElement('div');
+                    div.className = 'p-5 hover:bg-slate-50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/40';
+                    div.innerHTML = `
+                        <div class="flex items-start space-x-3">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-semibold shrink-0 mt-0.5">নতুন</span>
+                            <div>
+                                <h4 class="font-semibold text-navy-900">${title}</h4>
+                                <p class="text-xs text-slate-500 mt-1"><i class="fa-regular fa-clock mr-1"></i>প্রকাশিত: এইমাত্র • ${desc}</p>
+                            </div>
+                        </div>
+                        <button onclick="showToast('PDF প্রিভিউ (ডেমো): ${pdfName}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-navy-900 hover:text-white hover:border-navy-900 transition shrink-0">
+                            <i class="fa-solid fa-download mr-1"></i>PDF দেখুন
+                        </button>
+                    `;
+                    homeList.prepend(div);
+                }
+            }
+
+            renderBatchCorner();
+            e.target.reset();
+            showToast('নতুন আপডেট সফলভাবে পোস্ট করা হয়েছে!');
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Theme (Dark / Light Mode) Helper
+        function applyTheme(theme) {
+            const root = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            const mobileIcon = document.getElementById('mobile-theme-icon');
+            const mobileLabel = document.getElementById('mobile-theme-label');
+
+            if (theme === 'dark') {
+                root.classList.add('dark');
+                if (icon) icon.className = 'fa-solid fa-sun';
+                if (mobileIcon) mobileIcon.className = 'fa-solid fa-sun text-lg';
+                if (mobileLabel) mobileLabel.textContent = 'Dark';
+            } else {
+                root.classList.remove('dark');
+                if (icon) icon.className = 'fa-solid fa-moon';
+                if (mobileIcon) mobileIcon.className = 'fa-solid fa-moon text-lg';
+                if (mobileLabel) mobileLabel.textContent = 'Light';
+            }
+            localStorage.setItem('acc_dept_theme', theme);
+        }
+
+        function toggleTheme() {
+            const current = localStorage.getItem('acc_dept_theme') || 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        // Initialize on load
+        window.onload = function () {
+            const savedTheme = localStorage.getItem('acc_dept_theme') || 'light';
+            applyTheme(savedTheme);
+            selectYear('2nd');
+            renderFaculty();
+            renderBatchCorner();
+            updateAuthUI();
+        };
+    </script>
+</body>
+</html>
